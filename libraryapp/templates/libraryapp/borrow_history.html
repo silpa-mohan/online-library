@@ -1,0 +1,15 @@
+{% extends 'libraryapp/base.html' %}
+
+{% block content %}
+  <h2>Borrowing History</h2>
+
+  {% if history %}
+    <ul>
+      {% for h in history %}
+        <li>{{ h.book.title }} – Returned on {{ h.return_date }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No return history.</p>
+  {% endif %}
+{% endblock %}

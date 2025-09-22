@@ -1,0 +1,23 @@
+{% extends 'libraryapp/base.html' %}
+
+{% block content %}
+  <h2>Manage Borrow Requests</h2>
+
+  {% if requests %}
+    <ul>
+      {% for req in requests %}
+        <li>
+          {{ req.user.username }} – {{ req.book.title }} – {{ req.status|title }}
+          {% if req.status == 'pending' %}
+            <a href="{% url 'approve_request' req.id %}">Approve</a> |
+            <a href="{% url 'decline_request' req.id %}">Decline</a>
+          {% elif req.status == 'approved' %}
+            <a href="{% url 'mark_as_returned' req.id %}">Mark as Returned</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No requests.</p>
+  {% endif %}
+{% endblock %}

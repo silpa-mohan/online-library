@@ -1,0 +1,15 @@
+{% extends 'libraryapp/base.html' %}
+
+{% block content %}
+  <h2>Borrow Request Status</h2>
+
+  {% if requests %}
+    <ul>
+      {% for req in requests %}
+        <li>{{ req.book.title }} – {{ req.status|title }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No requests yet.</p>
+  {% endif %}
+{% endblock %}

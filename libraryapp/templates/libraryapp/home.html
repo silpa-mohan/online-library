@@ -1,0 +1,11 @@
+{% extends 'libraryapp/base.html' %}
+
+{% block content %}
+    <h2>Welcome to the Online Library</h2>
+    <p>Browse books, borrow them, and manage your library account easily.</p>
+    {% if user.is_authenticated %}
+        <p>Hello, {{ user.username }}!</p>
+    {% else %}
+        <p><a href="{% url 'login' %}">Login</a> or <a href="{% url 'register' %}">Register</a> to start borrowing.</p>
+    {% endif %}
+{% endblock %}

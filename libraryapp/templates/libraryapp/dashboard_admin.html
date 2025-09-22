@@ -1,0 +1,12 @@
+{% extends 'libraryapp/base.html' %}
+
+{% block content %}
+  <h2>Admin Dashboard</h2>
+
+  <ul>
+    <li>Total Books: {{ total_books }}</li>
+    <li>Pending Requests: {{ pending }}</li>
+    <li>Active Borrowings: {{ active }}</li>
+    <li>Overdue Books: {{ overdue }}</li>
+  </ul>
+{% endblock %}

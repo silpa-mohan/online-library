@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Library System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+        nav a { margin-right: 15px; text-decoration: none; color: #333; }
+        nav a:hover { text-decoration: underline; }
+        .container { max-width: 900px; margin: auto; padding: 20px; background: #fff; border-radius: 8px; }
+        .msg { padding: 10px; margin-bottom: 20px; border-radius: 5px; background: #def; }
+        .error { background: #fdd; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Online Library System</h1>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'book_list' %}">Books</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'user_dashboard' %}">Dashboard</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </nav>
+
+        <hr>
+
+        {% for message in messages %}
+            <div class="msg {% if message.tags %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
